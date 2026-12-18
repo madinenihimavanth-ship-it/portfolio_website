@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Himavanth Madineni · AI Research</title>
+<meta name="description" content="Himavanth Sai Chandra Madineni. Computer vision, medical image segmentation, edge AI and agentic pipelines. CSE at VIT-AP University.">
+<meta name="theme-color" content="#05050b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- ═════════ LOADER ═════════ -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-half ld-top"></div>
+  <div class="ld-half ld-bot"></div>
+  <div class="ld-in">
+    <div class="ld-meta mono"><span>boot · himavanth.ai</span><span><b id="ldPct">00</b>%</span></div>
+    <div id="ldName" class="ld-name">HIMAVANTH MADINENI</div>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+    <div class="ld-log mono"><span class="ld-dot"></span><span id="ldLog">initialising…</span></div>
+  </div>
+</div>
+
+<div id="cursor" class="cursor" aria-hidden="true"><i></i></div>
+<div class="bg-fx" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid-fx"></div><div class="scan-fx"></div></div>
+
+<!-- ═════════ MODEL FEED TICKER ═════════ -->
+<div class="tape" aria-label="Highlights"><div class="tape-row" id="tape"></div></div>
+
+<!-- ═════════ NAV ═════════ -->
+<header class="nav" id="nav">
+  <a href="#hero" class="brand" data-hot>
+    <span class="brand-mark">HM</span>
+    <span class="brand-name"><b>Madineni</b><span>/ ai</span></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#build">Build</a>
+    <a href="#latent">Latent Space</a>
+    <a href="#lab">Agent Lab</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#certs">Certifications</a>
+    <a href="#contact">Résumé</a>
+  </nav>
+  <a href="#contact" class="nav-pill" data-hot><span class="pulse"></span>Open to work</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="drawer" id="drawer">
+  <a href="#about">About</a><a href="#build">Build</a><a href="#latent">Latent Space</a><a href="#lab">Agent Lab</a>
+  <a href="#work">Work</a><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#contact">Résumé</a>
+</div>
+
+<main>
+<!-- ═════════ HERO ═════════ -->
+<section id="hero" class="hero">
+  <canvas id="viz" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="hero-tag"><span class="pulse"></span><span>Computer vision · Medical imaging · Edge AI · Agents</span></div>
+    <h1 class="hero-h">
+      <span class="rv"><span>Himavanth</span></span>
+      <span class="rv"><span>Madineni</span></span>
+      <span class="rv rv-sub"><span><em class="grad">AI Research</em> <span class="dimw">Engineer</span></span></span>
+    </h1>
+    <p class="hero-sub">I build models that see, and the pipelines that put them to work: segmenting brain tumours in MRI, running six detectors on one Raspberry Pi at a mine site, steering a robot toward a fire.</p>
+    <div class="hero-btns">
+      <a href="#lab" class="btn btn-main" data-magnetic>Run the agent lab
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a href="#work" class="btn btn-ghost" data-magnetic>See the research</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-v"><span data-count="0.918" data-dec="3">0</span></div><div class="hstat-l">held-out Dice · SegMoTE</div></div>
+      <div class="hstat"><div class="hstat-v"><span data-count="6">0</span><em>×</em></div><div class="hstat-l">YOLO models on one Pi</div></div>
+      <div class="hstat"><div class="hstat-v"><span data-count="3064">0</span></div><div class="hstat-l">MRI slices trained on</div></div>
+      <div class="hstat"><div class="hstat-v"><span data-count="7">0</span></div><div class="hstat-l">certifications · 2 in AI</div></div>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-card" data-depth="18">
+      <div class="hud-h"><span>agent.loop</span><b id="hudStep">step 1/5</b></div>
+      <ol class="loop" id="hudLoop">
+        <li>plan</li><li>retrieve</li><li>act</li><li>observe</li><li>reflect</li>
+      </ol>
+      <div class="hud-d mono" id="hudTool">tool → yolo.detect(frame)</div>
+    </div>
+    <div class="hud-card" data-depth="30">
+      <div class="hud-h"><span>attention · head 3</span><b>live</b></div>
+      <div class="attn" id="hudAttn"></div>
+      <div class="hud-d mono">tokens routed to experts</div>
+    </div>
+    <div class="hud-card" data-depth="22">
+      <div class="hud-h"><span>forward pass</span><b><span id="hudSig">0</span> sig/s</b></div>
+      <svg class="spark" id="hudSpark" viewBox="0 0 200 40" preserveAspectRatio="none"></svg>
+      <div class="hud-d mono">click the network to fire a batch</div>
+    </div>
+  </div>
+  <div class="scroll-hint mono"><span></span>scroll</div>
+</section>
+
+<!-- ═════════ MARQUEE ═════════ -->
+<div class="mq" aria-hidden="true"><div class="mq-row" id="mq1">
+  <span>Computer Vision</span><i>✦</i><span>Medical Imaging</span><i>✦</i><span>Edge AI</span><i>✦</i><span>Agentic Pipelines</span><i>✦</i><span>Generative AI</span><i>✦</i><span>Segmentation</span><i>✦</i>
+</div></div>
+
+<!-- ═════════ ABOUT ═════════ -->
+<section id="about" class="sec">
+  <div class="wrap ab-grid">
+    <div>
+      <div class="eyebrow"><span></span>01 — who you're hiring</div>
+      <h2>I teach machines<br>to <em class="grad">see</em>.</h2>
+      <div class="ab-body">
+        <p>I'm Himavanth, a <strong>B.Tech Computer Science student at VIT-AP University</strong>, class of 2028. Most of my time goes into computer vision: training models, then making them work on real data and real hardware.</p>
+        <p>That has meant adapting <strong>SAM ViT-B with a Mixture of Token Experts</strong> to segment brain tumours, and fitting <strong>six YOLO models onto a single Raspberry Pi</strong> for mine-site safety. Along the way I picked up a habit I care about a lot: a score only counts if the split, the baseline and the uncertainty hold up too.</p>
+      </div>
+      <dl class="ab-meta">
+        <div><dt>University</dt><dd>VIT-AP University</dd></div>
+        <div><dt>Degree</dt><dd>B.Tech, CSE</dd></div>
+        <div><dt>Focus</dt><dd>Vision · Segmentation · Edge AI</dd></div>
+        <div><dt>Graduating</dt><dd>July 2028 · CGPA 7.92</dd></div>
+        <div><dt>Based in</dt><dd>Amaravati, India</dd></div>
+      </dl>
+    </div>
+    <div class="term" data-hot>
+      <div class="term-h"><span class="dots"><i></i><i></i><i></i></span><span class="mono">segmote_session.py · replay</span></div>
+      <div class="term-body mono" id="termBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ WHAT I BUILD ═════════ -->
+<section id="build" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow"><span></span>02 — what I build</div>
+        <h2>Models that<br><em class="grad">leave the notebook</em>.</h2>
+      </div>
+      <p class="lead">Four kinds of work I've shipped end to end, from training data to a screen someone can actually use.</p>
+    </div>
+    <div class="sv-grid">
+      <article class="sv" data-tilt>
+        <div class="sv-glow"></div>
+        <div class="sv-no">01</div>
+        <div class="sv-ico"><canvas data-icon="detect"></canvas></div>
+        <h3>Object detection</h3>
+        <p>YOLO models trained for a specific site and a specific hazard, not a generic demo.</p>
+        <ul><li>6 custom YOLO models · MineVision</li><li>Fire detection · YOLOv5</li><li>OpenCV pre- and post-processing</li></ul>
+      </article>
+      <article class="sv" data-tilt>
+        <div class="sv-glow"></div>
+        <div class="sv-no">02</div>
+        <div class="sv-ico"><canvas data-icon="seg"></canvas></div>
+        <h3>Medical segmentation</h3>
+        <p>Promptable segmentation for MRI, with the uncertainty shown next to the mask.</p>
+        <ul><li>SAM ViT-B + token experts</li><li>Auto, point and box prompts</li><li>TTA confidence &amp; uncertainty maps</li></ul>
+      </article>
+      <article class="sv" data-tilt>
+        <div class="sv-glow"></div>
+        <div class="sv-no">03</div>
+        <div class="sv-ico"><canvas data-icon="edge"></canvas></div>
+        <h3>Edge AI systems</h3>
+        <p>Inference designed around the device: gating, locking and measured timings.</p>
+        <ul><li>Raspberry Pi 4 · Picamera2</li><li>ESP32-CAM · OTP auth</li><li>Flask dashboards on-device</li></ul>
+      </article>
+      <article class="sv" data-tilt>
+        <div class="sv-glow"></div>
+        <div class="sv-no">04</div>
+        <div class="sv-ico"><canvas data-icon="agent"></canvas></div>
+        <h3>AI pipelines &amp; GenAI</h3>
+        <p>Chaining models, tools and alerts into one flow that acts on what it sees.</p>
+        <ul><li>OCI Generative AI Professional</li><li>TrueDoc · AI document verification</li><li>Telegram alerting, audit exports</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ LATENT SPACE ═════════ -->
+<section id="latent" class="sec">
+  <div class="wrap">
+    <div class="room-head">
+      <div class="eyebrow center"><span></span>03 — latent space<span></span></div>
+      <h2>My work, as an<br><em class="grad">embedding</em>.</h2>
+      <p class="lead center">Every project and skill, placed by what it's about. Drag to rotate. Hover a bright point to read about it.</p>
+    </div>
+    <div class="room-stage" data-hot>
+      <canvas id="latentCanvas"></canvas>
+      <div class="lt-tip" id="ltTip"></div>
+      <div class="lt-legend mono" id="ltLegend"></div>
+      <div class="lt-hint mono">⟲ drag to rotate · positions hand-placed, not learned</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ AGENT LAB ═════════ -->
+<section id="lab" class="sec">
+  <div class="wrap">
+    <div class="room-head">
+      <div class="eyebrow center"><span></span>04 — the agent lab<span></span></div>
+      <h2>Watch the pipeline<br><em class="grad">think</em>.</h2>
+      <p class="lead center">My projects, replayed step by step in your browser. Pick one, flip a condition, and see which models run and which get skipped.</p>
+    </div>
+    <div class="lab">
+      <aside class="lab-side">
+        <div class="lab-lbl mono">pick a pipeline</div>
+        <div class="scn-list" id="scnList"></div>
+        <div class="lab-lbl mono">conditions</div>
+        <div class="lab-opts" id="labOpts"></div>
+        <button class="lab-run" id="labRun" data-hot>
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg><span>Run pipeline</span>
+        </button>
+      </aside>
+      <div class="lab-main">
+        <dl class="lab-kpis">
+          <div><dt>models called</dt><dd id="kModels">0</dd></div>
+          <div><dt>steps run</dt><dd id="kSteps">0 / 0</dd></div>
+          <div><dt>skipped</dt><dd id="kSkip">0</dd></div>
+          <div><dt>status</dt><dd id="kStatus" class="idle">idle</dd></div>
+        </dl>
+        <div class="lab-graph" id="labGraph"></div>
+        <div class="lab-log mono" id="labLog"></div>
+        <p class="lab-note" id="labNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ METHOD ═════════ -->
+<section id="method" class="sec">
+  <div class="wrap method">
+    <div class="method-l">
+      <div class="eyebrow"><span></span>05 — method</div>
+      <h2>How I work<br>with <em class="grad">models</em>.</h2>
+      <p class="lead">A good score is easy to get by accident. These habits are how I check the numbers mean something.</p>
+      <div class="m-progress"><i id="mProg"></i></div>
+    </div>
+    <ol class="m-list">
+      <li><span class="m-n mono">01</span><div><h3>Split by patient, not by image</h3><p>Slices from one scan look alike, so a random split leaks. SegMoTE's data is split at the patient level, 186 train and 47 validation, so the held-out Dice is honest.</p><span class="m-tag mono">SegMoTE</span></div></li>
+      <li><span class="m-n mono">02</span><div><h3>Show uncertainty next to the mask</h3><p>Test-time augmentation gives each prediction a confidence score and an uncertainty map, so a reader can see where the model is unsure.</p><span class="m-tag mono">SegMoTE</span></div></li>
+      <li><span class="m-n mono">03</span><div><h3>Benchmark against the literature</h3><p>Results go next to a published baseline. I wrote a comparative study against the MedCLIPSeg base paper.</p><span class="m-tag mono">SegMoTE</span></div></li>
+      <li><span class="m-n mono">04</span><div><h3>Design inference around the hardware</h3><p>On a Pi 4, compute is the constraint. The behaviour model only runs if a miner is detected, and a scan lock blocks overlapping runs. A full six-model scan took about 19 seconds.</p><span class="m-tag mono">MineVision AI</span></div></li>
+      <li><span class="m-n mono">05</span><div><h3>Make results traceable</h3><p>Checkpointing with resume across 30 epochs, metrics written to CSV, and an audit JSON for each analysis.</p><span class="m-tag mono">SegMoTE</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═════════ WORK ═════════ -->
+<section id="work" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow"><span></span>06 — selected work</div>
+        <h2>Projects.</h2>
+      </div>
+      <span class="slot-count mono">6 builds · 4 on real hardware</span>
+    </div>
+    <div class="projs">
+      <article class="proj feature" data-hot>
+        <div class="proj-top"><b>P / 01</b><span>Python · SAM ViT-B</span></div>
+        <h3>SegMoTE: brain tumour segmentation</h3>
+        <p>SAM ViT-B with token-level expert routing, trained on 3,064 brain MRI slices with a patient-level split. Ships as an interactive app with automatic, point and box prompts, tumour quantification, TTA uncertainty maps, and CSV / audit JSON export. Compared against the MedCLIPSeg base paper.</p>
+        <div class="proj-metric">Dice 0.918 · IoU 0.849 · held-out, box prompts</div>
+        <div class="proj-foot"><div class="proj-tags"><i>Mixture of Token Experts</i><i>TTA</i><i>30 epochs</i></div></div>
+      </article>
+      <article class="proj feature" data-hot>
+        <div class="proj-top"><b>P / 02</b><span>Python · YOLO · Flask</span></div>
+        <h3>MineVision AI: mine-site safety</h3>
+        <p>Six separately trained YOLO models (miners, helmets, behaviour, towlines, large coal, guard plates) on one Raspberry Pi 4. Picamera2 bridge, Flask dashboard with live preview, on-demand scans, structured reports and annotated images.</p>
+        <div class="proj-metric">6 models · 1 Pi 4 (8 GB) · ~19 s full scan</div>
+        <div class="proj-foot"><div class="proj-tags"><i>Ultralytics</i><i>OpenCV</i><i>Picamera2</i></div></div>
+      </article>
+      <article class="proj" data-hot>
+        <div class="proj-top"><b>P / 03</b><span>Python · YOLOv5</span></div>
+        <h3>Autonomous fire-fighting robot</h3>
+        <p>A Raspberry Pi robot that detects fire with YOLOv5, navigates toward it, switches on a water pump and sends a Telegram alert.</p>
+        <div class="proj-metric">detect → navigate → pump → alert</div>
+        <div class="proj-foot"><div class="proj-tags"><i>OpenCV</i><i>Raspberry Pi</i><i>Telegram</i></div></div>
+      </article>
+      <article class="proj" data-hot>
+        <div class="proj-top"><b>P / 04</b><span>Python · ESP32-CAM</span></div>
+        <h3>Secure parcel verification</h3>
+        <p>OTP authentication, image capture and timestamped, tamper-resistant records, so every parcel handover has proof attached.</p>
+        <div class="proj-metric">OTP → capture → log → record</div>
+        <div class="proj-foot"><div class="proj-tags"><i>IoT</i><i>Auth</i><i>Logging</i></div></div>
+      </article>
+      <article class="proj" data-hot>
+        <div class="proj-top"><b>P / 05</b><span>HTML · CSS · JS</span></div>
+        <h3>AgriConnect</h3>
+        <p>A responsive web app connecting farmers directly with buyers, with clear listings and transparent pricing.</p>
+        <div class="proj-metric">farmer → buyer, no middle layer</div>
+        <div class="proj-foot"><div class="proj-tags"><i>Responsive UI</i><i>Front end</i></div></div>
+      </article>
+      <article class="proj" data-hot>
+        <div class="proj-top"><b>P / 06</b><span>SRS · UML · HTML</span></div>
+        <h3>Emergency ambulance prototype</h3>
+        <p>Ambulance request management: SRS, UML diagrams and full documentation, plus an HTML/CSS prototype of the booking flow.</p>
+        <div class="proj-metric">spec → design → prototype</div>
+        <div class="proj-foot"><div class="proj-tags"><i>Software engineering</i><i>UML</i></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ SKILLS ═════════ -->
+<section id="skills" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow"><span></span>07 — toolkit</div>
+        <h2>The <em class="grad">stack</em>.</h2>
+      </div>
+      <p class="lead">AI and vision first, since that's where most of my hours go.</p>
+    </div>
+    <div class="sk-grid">
+      <div class="sk sk-ai"><div class="sk-h"><span>AI &amp; computer vision</span><span>01</span></div>
+        <div class="sk-list"><span class="chip">YOLOv5 / Ultralytics</span><span class="chip">SAM ViT-B</span><span class="chip">Mixture of Token Experts</span><span class="chip">OpenCV</span><span class="chip">Test-time augmentation</span><span class="chip">Uncertainty maps</span><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">Generative AI · OCI</span></div></div>
+      <div class="sk"><div class="sk-h"><span>Languages</span><span>02</span></div>
+        <div class="sk-list"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C</span><span class="chip">SQL (MySQL)</span></div></div>
+      <div class="sk"><div class="sk-h"><span>Edge &amp; cloud</span><span>03</span></div>
+        <div class="sk-list"><span class="chip">Raspberry Pi</span><span class="chip">ESP32-CAM</span><span class="chip">Picamera2</span><span class="chip">Oracle Cloud (OCI)</span><span class="chip">AWS fundamentals</span></div></div>
+      <div class="sk"><div class="sk-h"><span>Apps &amp; web</span><span>04</span></div>
+        <div class="sk-list"><span class="chip">Flask</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Bootstrap</span></div></div>
+      <div class="sk"><div class="sk-h"><span>Tools</span><span>05</span></div>
+        <div class="sk-list"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Jupyter</span><span class="chip">MySQL</span><span class="chip">Cursor</span><span class="chip">Replit</span><span class="chip">Lovable</span><span class="chip">Antigravity</span><span class="chip">Claude Code</span><span class="chip">Codex</span></div></div>
+      <div class="sk"><div class="sk-h"><span>Core CS</span><span>06</span></div>
+        <div class="sk-list"><span class="chip">DSA</span><span class="chip">OOP</span><span class="chip">DBMS</span><span class="chip">Operating Systems</span><span class="chip">Computer Networks</span><span class="chip">Software Engineering</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CERTIFICATIONS ═════════ -->
+<section id="certs" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow"><span></span>08 — certifications</div>
+        <h2>Certifications.</h2>
+      </div>
+      <span class="slot-count mono">7 credentials · AI · cloud · ledger</span>
+    </div>
+    <div class="projs certs">
+      <article class="proj cert ai" data-hot><div class="proj-top"><b>C / 01</b><span>Oracle</span></div><h3>OCI 2025 Certified Generative AI Professional</h3><div class="proj-metric">2025 · AI</div></article>
+      <article class="proj cert ai" data-hot><div class="proj-top"><b>C / 02</b><span>Oracle</span></div><h3>OCI 2025 Certified AI Foundations Associate</h3><div class="proj-metric">2025 · AI</div></article>
+      <article class="proj cert" data-hot><div class="proj-top"><b>C / 03</b><span>Oracle</span></div><h3>OCI Certified Architect Associate</h3><div class="proj-metric">October 2026 · cloud</div></article>
+      <article class="proj cert" data-hot><div class="proj-top"><b>C / 04</b><span>AWS Academy</span></div><h3>AWS Academy Graduate: Cloud Foundations</h3><div class="proj-metric">August 2026 · training badge</div></article>
+      <article class="proj cert" data-hot><div class="proj-top"><b>C / 05</b><span>NPTEL · IIT Kanpur</span></div><h3>Foundations of Immersive Design for AR/VR</h3><div class="proj-metric">Jul–Oct 2026 · Elite · 88%</div></article>
+      <article class="proj cert" data-hot><div class="proj-top"><b>C / 06</b><span>Hedera</span></div><h3>Hedera Certified Developer Associate (HCDA)</h3><div class="proj-metric">distributed ledger</div></article>
+      <article class="proj cert" data-hot><div class="proj-top"><b>C / 07</b><span>Hedera</span></div><h3>Hedera Certified Foundation (HCF)</h3><div class="proj-metric">distributed ledger</div></article>
+      <article class="proj cert hack" data-hot><div class="proj-top"><b>H / 01</b><span>Hackathon</span></div><h3>TrueDoc: AI-powered document verification</h3><div class="proj-metric">built at a competitive hackathon · AI &amp; blockchain events</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ RÉSUMÉ + CONTACT ═════════ -->
+<section id="contact" class="sec contact">
+  <div class="wrap">
+    <div class="cv-card">
+      <canvas id="cvCanvas" aria-hidden="true"></canvas>
+      <div class="cv-in">
+        <div class="eyebrow"><span></span>09 — résumé</div>
+        <h2>Let's build something<br><em class="grad">worth measuring</em>.</h2>
+        <p class="lead">Looking for AI research roles and internships in computer vision, medical imaging or efficient on-device models.</p>
+        <div class="cv-actions">
+          <a id="cvBtn" class="btn btn-main btn-xl" href="assets/Himavanth_Madineni_Resume.pdf" download="Himavanth_Madineni_Resume.pdf" data-magnetic>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg>
+            Download CV
+          </a>
+          <a class="btn btn-ghost" href="assets/Himavanth_Madineni_Resume.pdf" target="_blank" rel="noopener" data-magnetic>View PDF</a>
+          <span class="slot-count mono"><span class="pulse"></span>PDF ready · 2 pages</span>
+        </div>
+      </div>
+    </div>
+    <dl class="ct-links">
+      <a class="ct-link" href="mailto:madinenihimavanth@gmail.com" data-hot><dt>Email</dt><dd>madinenihimavanth@gmail.com</dd></a>
+      <a class="ct-link" href="https://linkedin.com/in/himavanth-madineni" target="_blank" rel="noopener" data-hot><dt>LinkedIn</dt><dd>himavanth-madineni ↗</dd></a>
+      <a class="ct-link" href="tel:+917386827875" data-hot><dt>Phone</dt><dd>+91 73868 27875</dd></a>
+      <div class="ct-link"><dt>Based in</dt><dd>Amaravati, Andhra Pradesh</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in mono">
+    <span>© <span id="yr">2026</span> Himavanth Sai Chandra Madineni</span>
+    <span>built with canvas, GSAP &amp; a lot of forward passes</span>
+    <a href="#hero" data-hot>back to top ↑</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
